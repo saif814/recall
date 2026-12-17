@@ -26,7 +26,8 @@ Recall is a personal internet memory. Save pages, videos, repositories, highligh
 Prerequisites: Node.js 20 or newer, and a MongoDB database (a free Atlas cluster, see [docs/ATLAS_SETUP.md](docs/ATLAS_SETUP.md), or a local `mongod`).
 
 ```powershell
-cd path\to\recall
+git clone https://github.com/saif814/recall.git
+cd recall
 npm install
 
 Copy-Item apps\api\.env.example apps\api\.env
@@ -67,7 +68,7 @@ Disabled by default. Keyword search needs nothing extra. To add search by meanin
 
 ## Deployment
 
-Frontend on Vercel, API on Render, database on MongoDB Atlas. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Configs: `render.yaml`, `apps/web/vercel.json`.
+Recall is not hosted anywhere; run it locally (see Quick start). To host your own copy: frontend on Vercel, API on Render, database on MongoDB Atlas. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Configs: `render.yaml`, `apps/web/vercel.json`.
 
 ## API overview
 
