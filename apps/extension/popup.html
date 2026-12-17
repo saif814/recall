@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recall</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <strong class="brand">Recall</strong>
+      <button id="open-settings" class="link" type="button" hidden>Settings</button>
+    </header>
+
+    <section id="view-login" hidden>
+      <form id="login-form" autocomplete="on">
+        <label>Recall server
+          <input id="api-url" type="url" required placeholder="http://localhost:4000" />
+        </label>
+        <label>Email
+          <input id="email" type="email" required autocomplete="username" />
+        </label>
+        <label>Password
+          <input id="password" type="password" required autocomplete="current-password" />
+        </label>
+        <button id="login-btn" class="primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="view-save" hidden>
+      <div class="page">
+        <div id="page-title" class="title"></div>
+        <div id="page-url" class="muted url"></div>
+      </div>
+      <div id="selection-box" class="selection" hidden>
+        <div class="muted">Selected text</div>
+        <div id="selection-text"></div>
+      </div>
+      <label>Tags <span class="muted">(comma separated)</span>
+        <input id="tags" type="text" placeholder="e.g. databases, reference" />
+      </label>
+      <div class="actions">
+        <button id="save-page" class="primary" type="button">Save page</button>
+        <button id="save-selection" type="button" disabled>Save selection</button>
+      </div>
+      <div class="foot"><span id="who" class="muted"></span><button id="logout" class="link" type="button">Sign out</button></div>
+    </section>
+
+    <div id="status" role="status" aria-live="polite"></div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

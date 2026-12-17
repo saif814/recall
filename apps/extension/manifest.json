@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Recall",
+  "version": "0.1.0",
+  "description": "Save the current page or selected text to your Recall library.",
+  "action": { "default_popup": "popup.html", "default_title": "Save to Recall" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
+  "host_permissions": ["http://localhost:4000/*", "http://127.0.0.1:4000/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+}

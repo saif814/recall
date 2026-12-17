@@ -1,0 +1,9 @@
+{
+  "name": "@recall/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Recall Chrome extension (Manifest V3). Plain JavaScript: load this folder unpacked, no build step.",
+  "scripts": { "test": "vitest run" },
+  "devDependencies": { "vitest": "^2.1.4" }
+}

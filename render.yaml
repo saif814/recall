@@ -1,0 +1,30 @@
+# Render Blueprint for the API. Create it with: Render dashboard -> New -> Blueprint -> select this repo.
+# Note: no package-lock.json ships with this project. After your first local `npm install`, commit the generated
+# lock file and (optionally) change the build command to `npm ci --include=dev`.
+services:
+  - type: web
+    name: recall-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build -w @recall/api
+    startCommand: node apps/api/dist/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # paste your MongoDB Atlas connection string in the dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false # your Vercel URL, e.g. https://recall-yourname.vercel.app
+      - key: TRUST_PROXY
+        value: "1"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: ALLOW_PRIVATE_URLS
+        value: "false"
+      - key: EMBEDDINGS_ENABLED
+        value: "false"
